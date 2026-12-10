@@ -90,13 +90,35 @@ def init_db():
         conn.execute('''
             CREATE TABLE IF NOT EXISTS detection_data (
                 id BIGSERIAL PRIMARY KEY,
-                user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                username TEXT NOT NULL,
                 dns_input TEXT NOT NULL,
                 model_type TEXT NOT NULL,
                 result TEXT NOT NULL,
                 created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
         ''')
+        columns = conn.execute(
+            """
+            SELECT column_name
+            FROM information_schema.columns
+            WHERE table_schema = current_schema() AND table_name = 'detection_data'
+            """
+        ).fetchall()
+        if any(column[0] == "user_id" for column in columns):
+            conn.execute("ALTER TABLE detection_data ADD COLUMN IF NOT EXISTS username TEXT")
+            conn.execute(
+                """
+                UPDATE detection_data AS detections
+                SET username = users.username
+                FROM users
+                WHERE detections.user_id = users.id AND detections.username IS NULL
+                """
+            )
+            conn.execute(
+                "ALTER TABLE detection_data DROP CONSTRAINT IF EXISTS detection_data_user_id_fkey"
+            )
+            conn.execute("ALTER TABLE detection_data DROP COLUMN user_id")
+            conn.execute("ALTER TABLE detection_data ALTER COLUMN username SET NOT NULL")
 
 # Initialize database on startup
 init_db()
@@ -115,14 +137,14 @@ def validate_password(password):
     return True, ""
 
 
-def save_detection_data(user_id, dns_input, model_type, result):
+def save_detection_data(username, dns_input, model_type, result):
     with get_db_connection() as conn:
         conn.execute(
             """
-            INSERT INTO detection_data (user_id, dns_input, model_type, result)
+            INSERT INTO detection_data (username, dns_input, model_type, result)
             VALUES (%s, %s, %s, %s)
             """,
-            (user_id, dns_input, model_type, result)
+            (username, dns_input, model_type, result)
         )
 
 
@@ -445,9 +467,11 @@ def detection():
 
     if request.method == "POST" and prediction and not error_message:
         try:
-            save_detection_data(current_user.id, dns_input, model_choice, output_label)
+            save_detection_data(current_user.username, dns_input, model_choice, output_label)
         except psycopg.Error:
-            app.logger.exception("Failed to save DNS detection data for user %s", current_user.id)
+            app.logger.exception(
+                "Failed to save DNS detection data for user %s", current_user.username
+            )
             error_message = "Detection completed, but the result could not be saved."
 
     return render_template("detection.html", prediction=output_label, model_type=model_choice, error=error_message, dns_input=dns_input)
