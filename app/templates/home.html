@@ -1,0 +1,85 @@
+<html>
+<head>
+    <title>DNS Security Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/classic-home.css">
+    <script defer src="/static/js/home.js"></script>
+</head>
+<body class="home-page">
+        <div class="home-container">
+        <!-- Sticky Header -->
+        <header class="header sticky-header">
+            <h1><i class="fas fa-shield-halved"></i> DNS Security System</h1>
+            <div class="user-info">
+                <span>Welcome, {{ current_user.username }}</span>
+                <a href="/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </header>
+
+        <nav class="nav-menu">
+            <a href="#dashboard" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="/detection" class="nav-link cta-nav"><i class="fas fa-bolt"></i> Analyze Now</a>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero animate-on-scroll">
+            <h1>DNS Security Dashboard</h1>
+            <p class="hero-subtitle">Advanced DNS Tunneling Detection & Prevention</p>
+            <p class="hero-stats">Real-time threat detection | 99.8% accuracy | Enterprise ready</p>
+        </section>
+
+       
+
+        <div class="content">
+            <section class="about-project section-card">
+                <h2><i class="fas fa-info-circle"></i> About the Project</h2>
+                <p>
+                    This DNS Security System is designed to identify malicious DNS tunneling activities
+                    that can be used for data exfiltration, command and control (C2) communications, and other cyber attacks.
+                    DNS tunneling exploits the Domain Name System (DNS) protocol to encode and transmit data covertly
+                    through DNS queries and responses.
+                </p>
+                
+                <h3>What is DNS Tunneling?</h3>
+                <p>
+                    DNS tunneling is a technique where attackers encode malicious data into DNS queries, allowing them to
+                    bypass traditional security measures. This can be used for:
+                </p>
+                <ul>
+                    <li><strong>Data Exfiltration:</strong> Stealing sensitive information by encoding it in DNS requests</li>
+                    <li><strong>Command and Control:</strong> Maintaining persistent communication with compromised systems</li>
+                    <li><strong>Bypassing Firewalls:</strong> Since DNS traffic is typically allowed through most network security policies</li>
+                    <li><strong>Malware Updates:</strong> Downloading additional malicious payloads</li>
+                </ul>
+
+                <h3>System Overview</h3>
+                <p>Real-time DNS traffic monitoring and threat detection platform.</p>
+            </section>
+
+            <!-- Get Started CTA -->
+            <!-- Performance Graph -->
+            <section class="performance-section section-card">
+                <h2><i class="fas fa-chart-line"></i> Performance Overview</h2>
+                <div class="graph-container">
+                    <img src="/static/images/model_comparison.png" alt="System Performance" class="comparison-graph">
+                </div>
+                <p class="graph-caption">System performance metrics for threat detection capabilities.</p>
+            </section>
+
+            <!-- Start Detection CTA -->
+            <section class="get-started section-card">
+                <h2><i class="fas fa-bolt"></i> Ready to Analyze?</h2>
+                <p>Perform instant DNS security analysis</p>
+                <a href="/detection" class="btn-primary">
+                    <i class="fas fa-rocket"></i> Start Detection Now
+                </a>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 20px; color: #666; font-size: 0.9rem;">
+        <p>🔒 DNS Security Platform | Network Protection | v2.0</p>
+    </footer>
+</body>
+</html>
