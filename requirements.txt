@@ -1,0 +1,16 @@
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+tensorflow
+keras
+xgboost
+pyarrow
+joblib
+flask
+flask-login
+psycopg[binary]
+werkzeug
+scapy
+gunicorn
